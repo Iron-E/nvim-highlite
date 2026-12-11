@@ -75,6 +75,7 @@ local function from_palette(palette, opts)
 			EndOfBuffer = "NonText",
 			Ignore = { fg = palette.text_contrast_bg_low },
 			NonText = { fg = palette.bg_contrast_high },
+			Dimmed = { fg = palette.comment },
 
 			-- Literals
 			Constant = { fg = palette.constant },
