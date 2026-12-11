@@ -142,7 +142,7 @@ local function from_palette(palette, opts)
 			VisualNOS = "Visual",
 
 			-- Popups
-			FloatBorder = { fg = palette.text_contrast_bg_high },
+			FloatBorder = { bg = palette.bg, fg = palette.text_contrast_bg_high },
 			--(FloatTitle defined below)
 			NormalFloat = "Pmenu",
 			Pmenu = { fg = palette.text, bg = palette.bg_contrast_low },
