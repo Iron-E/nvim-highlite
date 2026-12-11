@@ -238,6 +238,8 @@ local function from_palette(palette, opts)
 			Cursor = { bg = palette.text_contrast_bg_high, fg = palette.bg },
 			CursorIM = "Cursor",
 			CursorColumn = { bg = palette.bg_contrast_low },
+			MCursor = { bg = palette.text_contrast_bg_low, fg = palette.bg },
+			-- MCursorVisual = {},
 
 			-- Misc
 			Directory = "@string.special.path",
