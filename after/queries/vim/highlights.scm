@@ -1,43 +1,31 @@
 ;; extends
 
-; events
-(au_event) @event
+; Identifiers
+(au_event) @constant.builtin
+((scope) @punctuation.delimiter
+         (#offset-from! "end" @punctuation.delimiter 0 -1 0 0))
 
-; keywords
-((augroup_name) @keyword (#lua-match? @keyword "[Ee][Nn][Dd]"))
-[
-  "<buffer>"
-  "<expr>"
-  "<nowait>"
-  "<script>"
-  "<silent>"
-  "<unique>"
-] @variable.parameter
-
-; namespaces
-((scope) @punctuation.delimiter (#offset-from! "end" @punctuation.delimiter 0 -1 0 0))
-
-; normal commands
-(commands) @string
-
-; operators
-(execute_statement
-  (call_expression
-    function: (field_expression "." @operator)
-  )
-)
-
-; options
 ((set_value) @number (#lua-match? @number "^-?%d+$"))
 ((set_value) @string (#not-lua-match? @string "^-?%d+$"))
 
-(option "&" @punctuation.special)
+(range) @attribute
 
-; special keys
-((keycode) @string.keycode
-  (#set! "priority" 101)
-)
+(command
+  name: (command_name) @_normal
+  arguments: (arguments) @string
+  (#eq? @_normal "normal"))
 
-; wildcards
-(file) @character.special
-(last_line "$" @character.special)
+; keywords
+((augroup_name) @keyword (#lua-match? @keyword "[Ee][Nn][Dd]"))
+(function_definition "abort" @keyword.modifier)
+
+; punctuation
+((au_option) @punctuation.special
+             (#lua-match? @punctuation.special "^%+%+")
+             (#offset-from! "start" @punctuation.special 0 0 0 2))
+
+((option) @punctuation.special
+        (#offset-from! "start" @punctuation.special 0 0 0 1))
+
+((register) @punctuation.special
+            (#offset-from! "start" @punctuation.special 0 0 0 1))
