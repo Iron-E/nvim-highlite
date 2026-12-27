@@ -9,6 +9,7 @@
 
 ; preprocessors
 (preproc_if ["#if" "#endif"] @keyword.directive.conditional)
+(preproc_else "#else" @keyword.directive.conditional)
 
 (
   [
