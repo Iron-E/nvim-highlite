@@ -2,8 +2,6 @@
 
 ; member accessor
 
-(field_expression ["." "->"] @punctuation.delimiter)
-
 ; de/ref
 ("*" @type.pointer
   (#has-parent? @type.pointer abstract_pointer_declarator pointer_declarator)
